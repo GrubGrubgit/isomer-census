@@ -33,6 +33,6 @@ if __name__ == "__main__":
     print(json.dumps(c))
     bad = {n: (c[n], OEIS_A000598[n]) for n in c if OEIS_A000598.get(n) != c[n]}
     if bad:
-        print("MISMATCH vs OEIS A000598: " + json.dumps(bad))
+        print("MISMATCH vs OEIS A000598: " + json.dumps(bad), file=sys.stderr)
         sys.exit(1)
-    print("all match OEIS A000598")
+    print("all match OEIS A000598", file=sys.stderr)
