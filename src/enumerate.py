@@ -2,10 +2,11 @@
 import networkx as nx
 from networkx import nonisomorphic_trees  # (module renamed to generators.nonisomorphic_trees in nx 3.x)
 
-# OEIS A000598: number of alkane structural isomers C(n)H(2n+2).
-OEIS_A000598 = {
+# OEIS A000602: number of alkane structural isomers C(n)H(2n+2).
+OEIS_A000602 = {
     1: 1, 2: 1, 3: 1, 4: 2, 5: 3, 6: 5, 7: 9, 8: 18, 9: 35,
     10: 75, 11: 159, 12: 355, 13: 802, 14: 1858, 15: 4347,
+    16: 10359, 17: 24894, 18: 60523,
 }
 
 def alkane_skeletons(n):
@@ -31,8 +32,8 @@ if __name__ == "__main__":
     n_max = int(sys.argv[1]) if len(sys.argv) > 1 else 12
     c = census(n_max)
     print(json.dumps(c))
-    bad = {n: (c[n], OEIS_A000598[n]) for n in c if OEIS_A000598.get(n) != c[n]}
+    bad = {n: (c[n], OEIS_A000602[n]) for n in c if OEIS_A000602.get(n) != c[n]}
     if bad:
-        print("MISMATCH vs OEIS A000598: " + json.dumps(bad), file=sys.stderr)
+        print("MISMATCH vs OEIS A000602: " + json.dumps(bad), file=sys.stderr)
         sys.exit(1)
-    print("all match OEIS A000598", file=sys.stderr)
+    print("all match OEIS A000602", file=sys.stderr)

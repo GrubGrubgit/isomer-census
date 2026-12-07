@@ -1,7 +1,7 @@
 # isomer-census
 
 Exhaustive census of alkane structural isomers by graph enumeration,
-machine-checked against OEIS A000598.
+machine-checked against OEIS A000602.
 
 An alkane C(n)H(2n+2) is a carbon skeleton: a free tree on n nodes with max
 degree <= 4 (each carbon of degree d takes 4-d hydrogens; on any tree these
